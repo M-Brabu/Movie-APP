@@ -1,17 +1,53 @@
-import {Link} from "react-router-dom"
-import movie from "./assets/movie.png"
-function Navbar(){
-    return(<>
-    <div className='nav'>
-    <div className="h1 mh " id="navheading">
-      <img className="mx-3 logo" src={movie}/><div className="hunt">Movie Hunt</div>
-     </div>
-    <div className="m-3 mb ">
-      <Link to="/" className=" m-1 btn btn-light" >HOME</Link>
-      <Link to="/Search" className="m-1 btn btn-success">Search</Link>
-      <Link to="/GenreMovies" className="m-1 btn btn-danger">Genre</Link>
-    </div> 
-    </div>
-   </>)
+import { NavLink } from "react-router-dom";
+import movieLogo from "./assets/movie.png";
+
+function Navbar() {
+  return (
+    <header className="mh-navbar-wrap">
+      <nav className="mh-navbar" aria-label="Main navigation">
+        <NavLink to="/" className="mh-brand">
+          <img className="mh-brand-logo" src={movieLogo} alt="Movie Hunt logo" />
+          <span className="mh-brand-text">Movie Hunt</span>
+        </NavLink>
+
+        <div className="mh-nav-links">
+          <NavLink
+            to="/"
+            end
+            className={({ isActive }) =>
+              `mh-nav-link ${isActive ? "is-active" : ""}`
+            }
+          >
+            Home
+          </NavLink>
+          <NavLink
+            to="/GenreMovies"
+            className={({ isActive }) =>
+              `mh-nav-link ${isActive ? "is-active" : ""}`
+            }
+          >
+            Genres
+          </NavLink>
+          <NavLink
+            to="/Search"
+            className={({ isActive }) =>
+              `mh-nav-link ${isActive ? "is-active" : ""}`
+            }
+          >
+            Search
+          </NavLink>
+          <NavLink
+            to="/Watchlist"
+            className={({ isActive }) =>
+              `mh-nav-link ${isActive ? "is-active" : ""}`
+            }
+          >
+            Watchlist
+          </NavLink>
+        </div>
+      </nav>
+    </header>
+  );
 }
-export default Navbar
+
+export default Navbar;
